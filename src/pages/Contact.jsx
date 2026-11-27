@@ -157,7 +157,7 @@ const Contact = () => {
 
                   <div>
                     <div className="small opacity-75">WhatsApp</div>
-                    <strong>+92 325 4555681</strong>
+                    <strong>+92 300 4555681</strong>
                   </div>
                 </div>
               </a>
