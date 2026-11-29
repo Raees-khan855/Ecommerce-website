@@ -1859,24 +1859,11 @@ function AdminPanel() {
                         {editingReviewId ? "Edit Review" : "Add Review"}
                       </h4>
 
-                      <p className="text-muted small mb-4">
-                        Add customer feedback to your products.
-                      </p>
+                   <p className="text-muted small mb-4">
+  Add customer feedback displayed across all product pages.
+</p>
 
-                      <select
-                        className="form-select rounded-3 mb-3"
-                        value={reviewProductId}
-                        onChange={(e) => setReviewProductId(e.target.value)}
-                        required
-                      >
-                        <option value="">Select Product</option>
-
-                        {products.map((product) => (
-                          <option key={product._id} value={product._id}>
-                            {product.title}
-                          </option>
-                        ))}
-                      </select>
+                     
 
                       <input
                         className="form-control rounded-3 mb-3"
@@ -1939,9 +1926,7 @@ function AdminPanel() {
 
                       <div className="d-flex flex-column gap-3">
                         {reviews.map((review) => {
-                          const product = products.find(
-                            (p) => p._id === review.productId,
-                          );
+                          
 
                           return (
                             <div

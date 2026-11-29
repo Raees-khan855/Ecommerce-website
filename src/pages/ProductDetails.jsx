@@ -87,9 +87,7 @@ function ProductDetails() {
 
   const fetchReviews = async (productId) => {
     try {
-      const res = await axios.get(
-        `${BACKEND_URL}/api/reviews/product/${productId}`,
-      );
+      const res = await axios.get(`${BACKEND_URL}/api/reviews`);
 
       setReviews(Array.isArray(res.data) ? res.data : []);
     } catch (err) {
