@@ -1859,11 +1859,10 @@ function AdminPanel() {
                         {editingReviewId ? "Edit Review" : "Add Review"}
                       </h4>
 
-                   <p className="text-muted small mb-4">
-  Add customer feedback displayed across all product pages.
-</p>
-
-                     
+                      <p className="text-muted small mb-4">
+                        Add customer feedback displayed across all product
+                        pages.
+                      </p>
 
                       <input
                         className="form-control rounded-3 mb-3"
@@ -1926,8 +1925,6 @@ function AdminPanel() {
 
                       <div className="d-flex flex-column gap-3">
                         {reviews.map((review) => {
-                          
-
                           return (
                             <div
                               key={review._id}
@@ -1950,10 +1947,6 @@ function AdminPanel() {
                                   </span>
                                 )}
                               </div>
-
-                              <small className="text-muted d-block mt-2">
-                                {product?.title || "Deleted Product"}
-                              </small>
 
                               <p className="mt-2 mb-2">{review.comment}</p>
 
