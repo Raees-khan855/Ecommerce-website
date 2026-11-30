@@ -1856,12 +1856,12 @@ function AdminPanel() {
                   >
                     <div className="card-body p-4">
                       <h4 className="fw-bold mb-1">
-                        {editingReviewId ? "Edit Review" : "Add Review"}
+                        {editingFaqId ? "Edit Global FAQs" : "Add Global FAQs"}
                       </h4>
 
                       <p className="text-muted small mb-4">
-                        Add customer feedback displayed across all product
-                        pages.
+                        Manage up to 10 questions and answers displayed on every
+                        product page.
                       </p>
 
                       <input
@@ -2008,7 +2008,6 @@ function AdminPanel() {
                       <p className="text-muted small mb-4">
                         Add up to 10 questions and answers.
                       </p>
-
                       <select
                         className="form-select rounded-3 mb-4"
                         value={faqProductId}
@@ -2108,7 +2107,7 @@ function AdminPanel() {
                         {faqs.map((faq) => (
                           <div key={faq._id} className="border rounded-4 p-3">
                             <span className="badge bg-primary rounded-pill mb-3">
-                              {faq.productId?.title || "Product FAQ"}
+                              Global FAQs
                             </span>
 
                             {Array.isArray(faq.faqs) &&

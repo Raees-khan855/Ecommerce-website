@@ -70,18 +70,24 @@ function ProductDetails() {
 
   /* ================= FETCH FAQS ================= */
 
-  const fetchFaqs = async (productId) => {
+  const fetchFaqs = async () => {
     try {
-      const res = await axios.get(
-        `${BACKEND_URL}/api/faqs/product/${productId}`,
-      );
+      const response = await axios.get(`${BACKEND_URL}/api/faqs`);
 
-      setFaqs(Array.isArray(res.data) ? res.data : []);
-    } catch (err) {
-      console.error("FAQ fetch error:", err);
+      const allFaqs = response.data.flatMap((group) => group.faqs || []);
+
+      const activeFaqs = allFaqs.filter((faq) => faq.active !== false);
+
+      setFaqs(activeFaqs);
+    } catch (error) {
+      console.error("Error fetching FAQs:", error);
       setFaqs([]);
     }
   };
+
+  useEffect(() => {
+    fetchFaqs();
+  }, []);
 
   /* ================= FETCH REVIEWS ================= */
 
